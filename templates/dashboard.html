@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CryptoCustody{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ user.username }}!</h2>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>📋 Your Certificate</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Subject:</strong> {{ user.certificate.subject_name }}</p>
+                <p><strong>Issuer:</strong> {{ user.certificate.issuer_name }}</p>
+                <p><strong>Serial:</strong> {{ user.certificate.serial_number }}</p>
+                <p><strong>Valid Until:</strong> {{ user.certificate.not_valid_after.strftime('%Y-%m-%d') }}</p>
+                <p><strong>Status:</strong> 
+                    {% if user.certificate.is_revoked %}
+                        <span class="badge bg-danger">REVOKED</span>
+                    {% else %}
+                        <span class="badge bg-success">ACTIVE</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>⚡ Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('sign_document') }}" class="btn btn-primary mb-2 w-100">Sign Document</a>
+                <a href="{{ url_for('verify_document') }}" class="btn btn-outline-primary mb-2 w-100">Verify Document</a>
+                <a href="{{ url_for('encrypt_message') }}" class="btn btn-success mb-2 w-100">Encrypt Message</a>
+                <a href="{{ url_for('decrypt_message') }}" class="btn btn-outline-success w-100">Decrypt Message</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}CryptoCustody - Home{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">🔐 CryptoCustody</h1>
+    <p class="lead">Secure Digital Evidence Signing System</p>
+    <p class="text-muted">PKI-based authentication, digital signatures, and hybrid encryption</p>
+    
+    <div class="mt-5">
+        {% if session.get('username') %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg me-2">Go to Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg">Login</a>
+        {% endif %}
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🔑 Digital Signatures</h5>
+                    <p class="card-text">Sign documents with RSA-2048 and SHA-256 for integrity and non-repudiation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📜 X.509 Certificates</h5>
+                    <p class="card-text">Certificate-based authentication with full PKI support.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🔒 Hybrid Encryption</h5>
+                    <p class="card-text">AES-256-GCM + RSA-OAEP for secure message transmission.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

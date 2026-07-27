@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - CryptoCustody{% endblock %}
+
+{% block content %}
+<h2>👨‍💼 Admin Panel - Certificate Management</h2>
+
+<div class="card mt-3">
+    <div class="card-header">
+        <h5>Registered Users & Certificates</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Certificate Serial</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for username, data in users.items() %}
+                <tr>
+                    <td>{{ username }}</td>
+                    <td>{{ data.user.email }}</td>
+                    <td>{{ data.user.certificate.serial_number }}</td>
+                    <td>
+                        {% if data.user.certificate.is_revoked %}
+                            <span class="badge bg-danger">REVOKED</span>
+                        {% else %}
+                            <span class="badge bg-success">ACTIVE</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not data.user.certificate.is_revoked %}
+                            <a href="{{ url_for('revoke_certificate', username=username) }}" 
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Revoke certificate for {{ username }}?')">
+                                Revoke
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Already revoked</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

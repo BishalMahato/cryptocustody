@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Decrypt Message - CryptoCustody{% endblock %}
+
+{% block content %}
+<h2>🔓 Decrypt Message</h2>
+
+{% if messages %}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5>Encrypted Messages for You</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Select Message</label>
+                <select class="form-select" name="msg_id" required>
+                    <option value="">Choose a message...</option>
+                    {% for msg_id, data in messages.items() %}
+                        <option value="{{ msg_id }}">{{ msg_id }} (from {{ data.sender }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Decrypt</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% if plaintext is defined %}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5>Decrypted Message</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-success">
+            <strong>✓ Decryption successful!</strong>
+        </div>
+        <p><strong>From:</strong> {{ sender }}</p>
+        <p><strong>Message:</strong></p>
+        <div class="bg-light p-3 rounded">
+            {{ plaintext }}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn {
+    margin-right: 0.5rem;
+}
+
+.alert {
+    margin-top: 1rem;
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Document - CryptoCustody{% endblock %}
+
+{% block content %}
+<h2>🔍 Verify Document</h2>
+
+{% if documents %}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5>Signed Documents</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Select Document</label>
+                <select class="form-select" name="doc_id" required>
+                    <option value="">Choose a document...</option>
+                    {% for doc_id in documents.keys() %}
+                        <option value="{{ doc_id }}">{{ doc_id }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Verify Signature</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% if success is defined %}
+<div class="card mt-3">
+    <div class="card-header">
+        <h5>Verification Result</h5>
+    </div>
+    <div class="card-body">
+        {% if success %}
+            <div class="alert alert-success">
+                <strong>✓ {{ message }}</strong>
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                <strong>✗ {{ message }}</strong>
+            </div>
+        {% endif %}
+        <p><strong>Document:</strong> {{ doc_data.signed_doc.filename }}</p>
+        <p><strong>Signer:</strong> {{ doc_data.signed_doc.signer_certificate.subject_name }}</p>
+        <p><strong>Signed At:</strong> {{ doc_data.signed_doc.signing_timestamp }}</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
